@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-30",
+  "apps": [
+    {
+      "package_name": "com.bcp.innovacxion.yapeapp",
+      "label": "Yape",
+      "enabled": true,
+      "rules": [
+        {
+          "id": "yape_te_envio_pago",
+          "name": "Yape: [Nombre] te envió un pago por S/ [Monto]",
+          "pattern": "(?i)(?:^|\\n)(?:[¡!]?(?:yape!?|te\\s+yapearon!?|confirmaci[oó]n\\s+de\\s+pago)\\s*[:!\\-–]?\\s*)?(?<nombre>[^\\n:]{2,80}?)\\s+te\\s+envi[oó]\\s+(?:un\\s+(?:pago|yapeo)\\s+(?:por|de)\\s+)?s/\\.?\\s*(?<monto>\\d{1,3}(?:,\\d{3})*(?:\\.\\d{1,2})?|\\d+(?:[.,]\\d{1,2})?)",
+          "target": "BODY_THEN_COMBINED",
+          "enabled": true
+        },
+        {
+          "id": "yape_te_yapeo",
+          "name": "Yape: [Nombre] te yapeó S/ [Monto]",
+          "pattern": "(?i)(?:^|\\n)(?:[¡!]?(?:yape!?|te\\s+yapearon!?)\\s*[:!\\-–]?\\s*)?(?<nombre>[^\\n:]{2,80}?)\\s+te\\s+yape[oó]\\s+(?:un\\s+pago\\s+por\\s+|por\\s+)?s/\\.?\\s*(?<monto>\\d{1,3}(?:,\\d{3})*(?:\\.\\d{1,2})?|\\d+(?:[.,]\\d{1,2})?)",
+          "target": "BODY_THEN_COMBINED",
+          "enabled": true
+        },
+        {
+          "id": "yape_recibiste_de",
+          "name": "Yape: Recibiste yapeo de [Nombre] por S/ [Monto]",
+          "pattern": "(?i)recibiste\\s+(?:un\\s+)?(?:yapeo|pago|abono)\\s+de\\s+(?<nombre>[^\\n]{2,80}?)\\s+por\\s+s/\\.?\\s*(?<monto>\\d{1,3}(?:,\\d{3})*(?:\\.\\d{1,2})?|\\d+(?:[.,]\\d{1,2})?)",
+          "target": "BODY_THEN_COMBINED",
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "package_name": "pe.com.interbank.mobilebanking",
+      "label": "Interbank / Plin",
+      "enabled": true,
+      "rules": [
+        {
+          "id": "plin_te_plineo",
+          "name": "Plin: [Nombre] te plineó S/ [Monto]",
+          "pattern": "(?i)(?:^|\\n)(?:[¡!]?(?:plin!?|interbank)\\s*[:!\\-–]?\\s*)?(?<nombre>[^\\n:]{2,80}?)\\s+te\\s+(?:pline[oó]|envi[oó]|transfiri[oó]|pag[oó])\\s+(?:un\\s+pago\\s+por\\s+|por\\s+)?s/\\.?\\s*(?<monto>\\d{1,3}(?:,\\d{3})*(?:\\.\\d{1,2})?|\\d+(?:[.,]\\d{1,2})?)",
+          "target": "BODY_THEN_COMBINED",
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "package_name": "com.bcp.bank.bcp",
+      "label": "Banca Móvil BCP",
+      "enabled": false,
+      "rules": [
+        {
+          "id": "bcp_transferencia",
+          "name": "BCP: Recibiste transferencia de [Nombre] por S/ [Monto]",
+          "pattern": "(?i)recibiste\\s+(?:una\\s+)?(?:transferencia|abono|pago)\\s+de\\s+(?<nombre>[^\\n]{2,80}?)\\s+por\\s+s/\\.?\\s*(?<monto>\\d{1,3}(?:,\\d{3})*(?:\\.\\d{1,2})?|\\d+(?:[.,]\\d{1,2})?)",
+          "target": "BODY_THEN_COMBINED",
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "package_name": "com.bbva.nxt_peru",
+      "label": "BBVA Perú",
+      "enabled": false,
+      "rules": [
+        {
+          "id": "bbva_plin_pago",
+          "name": "BBVA / Plin: Recibiste S/ [Monto] de [Nombre]",
+          "pattern": "(?i)(?:has\\s+recibido|recibiste)\\s+(?:un\\s+(?:pago|plin|abono)\\s+(?:de|por)\\s+)?s/\\.?\\s*(?<monto>\\d{1,3}(?:,\\d{3})*(?:\\.\\d{1,2})?|\\d+(?:[.,]\\d{1,2})?)\\s+de\\s+(?<nombre>[^\\n.!]{2,80}?)(?:\\.|!|$)",
+          "target": "BODY_THEN_COMBINED",
+          "enabled": true
+        }
+      ]
+    }
+  ],
+  "global_rules": [
+    {
+      "id": "global_monto_primero",
+      "name": "Global: Recibiste S/ [Monto] de [Nombre]",
+      "pattern": "(?i)(?:has\\s+recibido|recibiste)\\s+(?:un\\s+(?:pago|yapeo|abono)\\s+(?:de|por)\\s+)?s/\\.?\\s*(?<monto>\\d{1,3}(?:,\\d{3})*(?:\\.\\d{1,2})?|\\d+(?:[.,]\\d{1,2})?)\\s+de\\s+(?<nombre>[^\\n.!]{2,80}?)(?:\\s*\\.\\s*el\\s+c[oó]d|\\.|!|$)",
+      "target": "BODY_THEN_COMBINED",
+      "enabled": true
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Notification bell body -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,24 C42.95,24 34,32.95 34,44 L34,59 L27,67 L27,71 L81,71 L81,67 L74,59 L74,44 C74,32.95 65.05,24 54,24 Z" />
+    <!-- Bell clapper -->
+    <path
+        android:fillColor="#00D2B8"
+        android:pathData="M47,74 C47,77.87 50.13,81 54,81 C57.87,81 61,77.87 61,74 Z" />
+    <!-- Sound waves teal accent -->
+    <path
+        android:fillColor="#00D2B8"
+        android:pathData="M78,36 C82,40 84,45 84,51 L80,51 C80,46.5 78.4,42.4 75.2,39 Z" />
+    <path
+        android:fillColor="#00D2B8"
+        android:pathData="M30,36 L32.8,39 C29.6,42.4 28,46.5 28,51 L24,51 C24,45 26,40 30,36 Z" />
+</vector>
